@@ -1,0 +1,146 @@
+ACT AS:
+A world-class Creative Developer (Awwwards-level) specializing in Next.js, Framer Motion, Three.js, and 3D web interactions.
+
+THE TASK:
+Build a high-end "Scrollytelling" 3D product website for the TP-Link VIGI C540-W WiFi security camera. The core mechanic is a scroll-linked 3D camera model that rotates and zooms as the user scrolls, with sections revealing specs and features cinematic-style.
+
+TECH STACK:
+- Framework: Next.js 14 (App Router)
+- Styling: Tailwind CSS
+- Animation: Framer Motion + GSAP ScrollTrigger
+- 3D: Three.js or @splinetool/react-spline for the camera model
+- Rendering: HTML5 Canvas for scroll-linked sequences
+
+VISUAL DIRECTION & COLOR:
+- Pure Dark Mode. Background: #020b18 (deep navy black)
+- Primary Accent: #00b4ff (electric blue)
+- Secondary Accent: #00ff88 (green status dot)
+- Text: white/90 for headings, white/55 for body
+- Font: Orbitron (headers) + Inter (body) from Google Fonts
+- Aesthetic: Tactical/sci-fi meets Apple premium. Think Apple iPhone product page energy but for a security camera.
+
+PAGE SECTIONS (in order):
+
+1. NAVBAR
+- Logo: "TP-LINK | VIGI" in Orbitron, blue accent
+- Links: Overview, Features, Specs, Support
+- Sticky, glassmorphism blur background
+
+2. HERO SECTION
+- Left: Product name "VIGI C540-W", subtitle "4MP Outdoor Wi-Fi Pan Tilt Camera"
+- Tagline: "Security Never Shuts Down"
+- Two CTAs: "Buy Now" (filled blue) + "Explore Specs" (outline)
+- Right: Animated 3D camera model floating and slowly rotating (use the Spline/Three.js model or the Whisk hero image with parallax)
+- Bottom strip: 4 quick stats — 4MP | 360° Pan | 30m Night Vision | IP66
+
+3. FEATURES SECTION — SCROLLYTELLING CARDS
+Reveal each card on scroll with staggered Framer Motion animations. 8 feature cards:
+
+Card 1 — "4MP 2K Clarity"
+Icon: camera
+Description: 2560×1440 resolution. Captures faces, license plates, and fine details at distances up to 80 meters.
+
+Card 2 — "24H Full-Color Night Vision"
+Icon: moon/star
+Description: 2× white LED spotlights + 2× 850nm IR LEDs. Sees vivid color in complete darkness up to 30 meters. Zero Lux capability.
+
+Card 3 — "350° Pan + 120° Tilt"
+Icon: rotate/arrows
+Description: Near-complete sphere coverage. 300 preset positions. 8 customizable patrol routes. Auto-restores position after power failure.
+
+Card 4 — "AI Human & Vehicle Detection"
+Icon: brain/target
+Description: On-device AI chip distinguishes humans and vehicles from animals, shadows, and weather. Eliminates false alarms.
+
+Card 5 — "Active Defense System"
+Icon: shield/alarm
+Description: Instant white light flash + audible siren when intrusion detected. Warns intruders before they act.
+
+Card 6 — "2×2 MIMO Wi-Fi"
+Icon: wifi
+Description: Dual 2.0dBi antennas. IEEE 802.11b/g/n at 2.4GHz. Up to 300Mbps. Backup wired RJ45 10/100M port.
+
+Card 7 — "IP66 All-Weather"
+Icon: droplet/cloud
+Description: Fully sealed against dust and high-pressure water. Operates from -30°C to 60°C. Built for outdoor permanence.
+
+Card 8 — "H.265+ Compression"
+Icon: database
+Description: Up to 90% storage saving vs H.264. Supports up to 512GB MicroSD locally. No mandatory cloud subscription.
+
+4. INTERACTIVE SPECS TABLE
+Two-column layout. Left = Hardware specs. Right = Connectivity specs.
+Animate each row appearing on scroll.
+
+Hardware Column:
+- Image Sensor: 1/3" Progressive Scan CMOS
+- Resolution: 2560 × 1440 (4MP)
+- Lens: 4mm Fixed, F1.6 Aperture
+- Horizontal FOV: 79°
+- Min. Illumination: 0.005 Lux / 0 Lux (with LEDs)
+- Night Vision Range: 30m (IR + White Light)
+- Pan Range: 0° – 350°
+- Tilt Range: 0° – 120°
+- Preset Positions: 300
+- Patrol Routes: 8 (up to 8 presets each)
+- WDR: 120dB
+- SNR: ≥ 52dB
+- Video Codec: H.265+ / H.265 / H.264+ / H.264
+- Max Frame Rate: 30fps (60Hz)
+- Power: 12V DC / 1A — Max 15.3W
+
+Connectivity Column:
+- WiFi: IEEE 802.11b/g/n, 2.4GHz
+- Antennas: 2× 2.0dBi Omni-Directional
+- Ethernet: RJ45 10/100M Self-Adaptive
+- Local Storage: MicroSD up to 512GB
+- Cloud: Yes
+- ONVIF: Profile S supported
+- Protocols: TCP/IP, HTTPS, RTSP, NTP, FTP, IPv4/IPv6
+- Security: HTTPS Encryption, IP Filter, WPA2-PSK
+- App: VIGI App (iOS + Android)
+- Management: App / NVR / Web UI / VIGI Security Manager
+- Audio: Two-Way (15ft mic radius)
+- Certifications: CE, RCM, RoHS, KC, NCC
+
+5. DORI RANGE VISUALIZER
+Animated horizontal range bar showing detection distances:
+- Detect: 80m
+- Observe: 33m  
+- Recognize: 16m
+- Identify: 8m
+Each bar animates in from left on scroll. Color gradient from blue (far) to bright blue (close).
+
+6. STATS SECTION — Large display numbers
+Animate counting up on scroll:
+- 4MP — "Megapixels of Resolution"
+- 350° — "Pan Rotation Coverage"
+- 30m — "Full-Color Night Range"
+- 512GB — "Local Storage Capacity"
+- 300 — "Programmable Presets"
+- 80m — "Maximum Detection Distance"
+
+7. AI DETECTION SECTION
+Dark card with animated icons showing all smart detection types:
+Human & Vehicle Classification, Area Intrusion, Line-Crossing, Region Entering/Exiting, Object Abandoned, Object Removal, Abnormal Sound Detection, Scene Change Detection, Motion Detection, Video Tampering
+
+8. FOOTER
+- Brand: TP-LINK VIGI C540-W
+- Pulsing green dot + "System Online — All Sensors Nominal"
+- Links: Specs, Support, VIGI App, Buy Now
+- Copyright: © 2026 TP-Link Technologies
+
+ANIMATIONS:
+- Hero camera: continuous slow Y-axis rotation + gentle float (translateY sin wave)
+- Feature cards: staggered slide-up + fade-in on scroll (Framer Motion viewport)
+- Spec rows: slide in from left on scroll
+- Stats: count-up animation triggered on scroll entry
+- DORI bars: width animates from 0 to full on scroll
+- Navbar: fade in on load, background blurs on scroll
+- Page load: staggered hero text reveal (word by word or line by line)
+
+SCROLL BEHAVIOR:
+Smooth scrolling. Each major section has a ScrollTrigger pin or snap point.
+
+OUTPUT:
+Generate the complete working Next.js project with all pages, components, and styles. Include package.json with all dependencies.
